@@ -46,7 +46,7 @@
   "header_intro": "Coleta os itens marcados abaixo (e, se quiser, qualquer item que valha mais que um valor definido), do mais próximo ao mais distante: move o cursor até o rótulo do item e clica nele.",
   "header_settings_corrupt": "Não foi possível ler o arquivo de configurações (não é um JSON válido). Uma cópia foi mantida como config/settings.json.corrupt. As configurações padrão estão em uso e nada será salvo até que você altere uma configuração aqui.",
   "header_settings_unreadable": "O arquivo de configurações existe, mas não pôde ser aberto (outro programa pode estar usando). As configurações padrão estão em uso por enquanto; o arquivo não é sobrescrito e será lido de novo em breve.",
-  "header_skipped": "{count} item(ns) ignorado(s) após {clicks} cliques sem sucesso (inventário cheio ou rótulo oculto?).",
+  "header_skipped": "{count} item(ns) ignorado(s) após {seconds} s sem sucesso (inventário cheio ou inacessível?).",
   "header_retry": "Tentar de novo",
   "header_retry_tip": "Clica de novo nos itens ignorados.\nEles também são tentados de novo após a próxima troca de área ou quando você reiniciar a coleta.",
   "pick_heading": "O que coletar",

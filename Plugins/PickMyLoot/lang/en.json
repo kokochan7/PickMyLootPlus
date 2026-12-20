@@ -46,7 +46,7 @@
   "header_intro": "Picks up the items you tick below (and, if you like, anything worth more than a value), nearest first: it moves the cursor onto the item's label and clicks it.",
   "header_settings_corrupt": "Your settings file could not be read (it is not valid JSON). A copy was kept as config/settings.json.corrupt. The defaults are in use, and nothing is saved until you change a setting here.",
   "header_settings_unreadable": "Your settings file exists but could not be opened (another program may be using it). The defaults are in use for now; the file is not overwritten and is read again shortly.",
-  "header_skipped": "{count} item(s) skipped after {clicks} clicks without success (inventory full or label hidden?).",
+  "header_skipped": "{count} item(s) skipped after {seconds} s without success (inventory full or unreachable?).",
   "header_retry": "Retry them",
   "header_retry_tip": "Clicks the skipped items again.\nThey are also retried after the next area change or when you restart picking.",
   "pick_heading": "What to pick",

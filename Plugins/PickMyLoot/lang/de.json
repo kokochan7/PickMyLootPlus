@@ -46,7 +46,7 @@
   "header_intro": "Hebt die unten angehakten Gegenstände auf (auf Wunsch auch alles, was mehr als einen bestimmten Wert wert ist), beginnend mit dem nächstgelegenen: Das Plugin bewegt den Mauszeiger auf die Beschriftung des Gegenstands und klickt darauf.",
   "header_settings_corrupt": "Deine Einstellungsdatei konnte nicht gelesen werden (sie ist kein gültiges JSON). Eine Kopie wurde als config/settings.json.corrupt aufbewahrt. Es gelten die Standardwerte, und es wird nichts gespeichert, bis du hier eine Einstellung änderst.",
   "header_settings_unreadable": "Deine Einstellungsdatei existiert, konnte aber nicht geöffnet werden (möglicherweise verwendet sie ein anderes Programm). Vorerst gelten die Standardwerte; die Datei wird nicht überschrieben und in Kürze erneut gelesen.",
-  "header_skipped": "Übersprungene Gegenstände: {count}, nach {clicks} erfolglosen Klicks (Inventar voll oder Beschriftung verborgen?).",
+  "header_skipped": "{count} Gegenstand/Gegenstände nach {seconds} s ohne Erfolg übersprungen (Inventar voll oder unerreichbar?).",
   "header_retry": "Erneut versuchen",
   "header_retry_tip": "Klickt die übersprungenen Gegenstände erneut an.\nSie werden auch nach dem nächsten Gebietswechsel oder beim Neustart des Aufhebens erneut versucht.",
   "pick_heading": "Was aufheben",

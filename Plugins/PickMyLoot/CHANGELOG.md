@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Changed per-item give-up behavior from 4 clicks (~2 seconds) to a 10-second timeout so items are not skipped prematurely while fighting monsters.
+
 ## 1.3.1
 
 - Added a **Pick up unique items** option under **What to pick** to automatically pick up visible unique (orange) items on the ground.

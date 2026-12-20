@@ -46,7 +46,7 @@
   "header_intro": "Ramasse les objets que vous cochez ci-dessous (et, si vous le souhaitez, tout ce qui vaut plus qu'une certaine valeur), en commençant par le plus proche : il déplace le curseur sur l'étiquette de l'objet et clique dessus.",
   "header_settings_corrupt": "Votre fichier de paramètres n'a pas pu être lu (ce n'est pas du JSON valide). Une copie a été conservée sous config/settings.json.corrupt. Les valeurs par défaut sont utilisées et rien n'est enregistré tant que vous ne modifiez pas un paramètre ici.",
   "header_settings_unreadable": "Votre fichier de paramètres existe, mais n'a pas pu être ouvert (un autre programme l'utilise peut-être). Les valeurs par défaut sont utilisées pour le moment ; le fichier n'est pas écrasé et sera relu sous peu.",
-  "header_skipped": "{count} objet(s) ignoré(s) après {clicks} clics sans succès (inventaire plein ou étiquette masquée ?).",
+  "header_skipped": "{count} objet(s) ignoré(s) après {seconds} s sans succès (inventaire plein ou inaccessible ?).",
   "header_retry": "Réessayer",
   "header_retry_tip": "Clique à nouveau sur les objets ignorés.\nIls sont aussi réessayés après le prochain changement de zone ou lorsque vous relancez le ramassage.",
   "pick_heading": "Objets à ramasser",

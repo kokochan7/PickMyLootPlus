@@ -46,7 +46,7 @@
   "header_intro": "依距離由近到遠，拾取你在下方勾選的物品（也可選擇拾取價值超過指定數值的任何物品）：將游標移到物品標籤上並點擊。",
   "header_settings_corrupt": "無法讀取你的設定檔（不是有效的 JSON）。已將副本保留為 config/settings.json.corrupt。目前使用預設值，在你變更此處的設定之前不會儲存任何內容。",
   "header_settings_unreadable": "設定檔存在但無法開啟（可能被其他程式佔用）。目前暫時使用預設值；不會覆寫該檔案，並會在稍後重新讀取。",
-  "header_skipped": "{count} 件物品在點擊 {clicks} 次仍未成功後被略過（背包已滿或標籤被隱藏？）。",
+  "header_skipped": "嘗試 {seconds} 秒未果後跳過 {count} 個物品（背包已滿或無法到達？）。",
   "header_retry": "重試這些物品",
   "header_retry_tip": "再次點擊被略過的物品。\n切換區域後或重新開始拾取時，也會再次嘗試。",
   "pick_heading": "要拾取的物品",

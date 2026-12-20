@@ -97,7 +97,7 @@ inline constexpr PluginSDK::I18n::Entry kPluginLangEn[] = {
     { "header_retry_tip", "Clicks the skipped items again.\nThey are also retried after the next area change or when you restart picking." },
     { "header_settings_corrupt", "Your settings file could not be read (it is not valid JSON). A copy was kept as config/settings.json.corrupt. The defaults are in use, and nothing is saved until you change a setting here." },
     { "header_settings_unreadable", "Your settings file exists but could not be opened (another program may be using it). The defaults are in use for now; the file is not overwritten and is read again shortly." },
-    { "header_skipped", "{count} item(s) skipped after {clicks} clicks without success (inventory full or label hidden?)." },
+    { "header_skipped", "{count} item(s) skipped after {seconds} s without success (inventory full or unreachable?)." },
     { "header_toggle_key", "Start / stop key" },
     { "header_toggle_key_tip", "Press this key in game to start or stop picking up.\nClick the button, then press the key to use." },
     { "overlay_state_left", "{state} ({count} left)" },

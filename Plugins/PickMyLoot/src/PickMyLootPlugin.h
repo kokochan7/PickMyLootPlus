@@ -89,7 +89,7 @@ private:
 
     static constexpr unsigned long long kSameItemRetryDelayMs = 500;
     static constexpr unsigned long long kRestoreDelayMs = 60;
-    static constexpr int kMaxAttemptsPerItem = 4;
+    static constexpr unsigned long long kGiveUpAfterMs = 10000;
     // A worker frame older than this (or than three scan intervals) is not acted on.
     static constexpr unsigned long long kFrameMaxAgeMs = 500;
 
@@ -126,8 +126,8 @@ private:
     bool  m_restorePending = false;
 
     uint64_t m_areaCounter = 0;
-    std::unordered_map<uint32_t, int> m_attempts;
-    std::unordered_set<uint32_t>      m_skipped;
+    std::unordered_map<uint32_t, unsigned long long> m_firstAttemptAt;
+    std::unordered_set<uint32_t>                     m_skipped;
 
     // The last worker frame the tick used (overlay and diagnostics read it).
     std::shared_ptr<const PickMyLoot::LootFrame> m_frame;

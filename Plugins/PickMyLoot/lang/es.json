@@ -46,7 +46,7 @@
   "header_intro": "Recoge los objetos que marques abajo (y, si quieres, cualquier objeto que valga más que una cantidad), empezando por el más cercano: mueve el cursor sobre la etiqueta del objeto y hace clic en ella.",
   "header_settings_corrupt": "No se pudo leer tu archivo de ajustes (no es un JSON válido). Se conservó una copia como config/settings.json.corrupt. Se están usando los valores predeterminados y no se guardará nada hasta que cambies un ajuste aquí.",
   "header_settings_unreadable": "Tu archivo de ajustes existe, pero no se pudo abrir (puede que otro programa lo esté usando). Por ahora se usan los valores predeterminados; el archivo no se sobrescribe y se volverá a leer en breve.",
-  "header_skipped": "{count} objeto(s) omitido(s) tras {clicks} clics sin éxito (¿inventario lleno o etiqueta oculta?).",
+  "header_skipped": "{count} objeto(s) omitido(s) tras {seconds} s sin éxito (¿inventario lleno o inalcanzable?).",
   "header_retry": "Reintentarlos",
   "header_retry_tip": "Vuelve a hacer clic en los objetos omitidos.\nTambién se reintentan tras el próximo cambio de área o al reiniciar la recogida.",
   "pick_heading": "Qué recoger",

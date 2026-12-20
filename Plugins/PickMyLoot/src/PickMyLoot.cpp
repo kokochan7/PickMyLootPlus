@@ -170,7 +170,7 @@ void PickMyLootPlugin::ResetSession() {
     m_lastClick = 0;
     m_lastClickedId = 0;
     m_lastClickedAt = 0;
-    m_attempts.clear();
+    m_firstAttemptAt.clear();
     m_skipped.clear();
     m_wantedVisible = 0;
 }
@@ -233,7 +233,7 @@ void PickMyLootPlugin::FrameTick() {
     const bool toggleDown = foreground && !menu && !keyJustBound && PfInput::IsKeyDown(m_settings.toggleKey);
     if (toggleDown && !m_togglePrev) {
         m_active = !m_active;
-        m_attempts.clear();
+        m_firstAttemptAt.clear();
         m_skipped.clear();
         if (!m_active) StopPicking(State::Off, now);
     }
@@ -357,10 +357,11 @@ void PickMyLootPlugin::FrameTick() {
         m_lastClick = now;
         m_lastClickedId = target->id;
         m_lastClickedAt = now;
-        // An item that is still there after several clicks cannot be picked
-        // (inventory full, label hidden by the loot filter, out of reach):
-        // stop clicking it until the area changes or picking is restarted.
-        if (++m_attempts[target->id] >= kMaxAttemptsPerItem) m_skipped.insert(target->id);
+        // An item that is still there after kGiveUpAfterMs (10 s) of trying
+        // cannot be picked (inventory full, out of reach): stop clicking it
+        // until the area changes or picking is restarted.
+        auto [it, inserted] = m_firstAttemptAt.emplace(target->id, now);
+        if (!inserted && now - it->second >= kGiveUpAfterMs) m_skipped.insert(target->id);
         m_phase = Phase::Idle;
         m_targetId = 0;
         m_state = State::Clicked;
@@ -374,6 +375,6 @@ extern "C" PLUGIN_API void DestroyPlugin(PluginSDK::Plugin* p) { delete p; }
 POEFIXER_PLUGIN_INFO(
     "PickMyLootPlus",
     "Pick My Loot Plus",
-    "1.3.1",
+    "1.3.2",
     "Omer Faruk ARPA, POEFixer",
     "Picks up ticked items, rare/unique items, or anything above a price you set, by clicking their text labels; pauses on panels, enemies, town or menu.")

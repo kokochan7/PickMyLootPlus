@@ -221,11 +221,11 @@ void PickMyLootPlugin::DrawHeader() {
     if (!m_skipped.empty()) {
         ImGui::Spacing();
         const std::string skipped = I18n::TrF("header_skipped", { { "count", std::to_string(m_skipped.size()) },
-                                                                  { "clicks", std::to_string(kMaxAttemptsPerItem) } });
+                                                                  { "seconds", std::to_string(kGiveUpAfterMs / 1000) } });
         ColoredWrapped(ReadableWarning(pal), skipped.c_str());
         if (PluginUi::SubtleButton(I18n::TrId("header_retry"))) {
             m_skipped.clear();
-            m_attempts.clear();
+            m_firstAttemptAt.clear();
         }
         Tip(I18n::Tr("header_retry_tip"));
     }
