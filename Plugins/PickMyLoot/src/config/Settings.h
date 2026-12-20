@@ -3,8 +3,8 @@
 // original plugin used, so existing settings carry over. Malformed values fall
 // back to the default one field at a time; saving is atomic. A file that cannot
 // be read or parsed is never overwritten behind the user's back (Load). Keys of removed
-// options (enabled, refresh_interval_min, gate_escape_menu, debug_mode) are
-// ignored when read.
+// options (enabled, refresh_interval_min, gate_escape_menu, debug_mode,
+// label_click_offset_y) are ignored when read.
 #pragma once
 
 #include "../common/FileUtil.h"
@@ -30,8 +30,6 @@ inline constexpr int kPickupRangeMax = 400;
 inline constexpr int kEnemyRangeMin = 10;
 inline constexpr int kEnemyRangeMax = 300;
 inline constexpr int kValueTolerancePctMax = 100;
-inline constexpr int kLabelClickOffsetMin = 0;
-inline constexpr int kLabelClickOffsetMax = 80;
 inline constexpr double kValueThresholdMax = 100000.0;
 
 enum class SpeedPreset : int { Slow = 0, Medium, Fast, Instant, Custom };
@@ -63,9 +61,9 @@ struct Settings {
 
     int  pickupRange = 100;
     int  enemyRange = 60;
-    int  labelClickOffsetY = 16;
 
     std::unordered_set<std::string> enabledNames;
+    bool pickRareItems = false;
 
     PickMyLoot::RefCurrency referenceCurrency = PickMyLoot::RefCurrency::Divine;
     bool   valueFilterEnabled = false;
@@ -136,7 +134,6 @@ struct Settings {
         hoverSettleMs = std::clamp(hoverSettleMs, kHoverSettleMinMs, kHoverSettleMaxMs);
         pickupRange = std::clamp(pickupRange, kPickupRangeMin, kPickupRangeMax);
         enemyRange = std::clamp(enemyRange, kEnemyRangeMin, kEnemyRangeMax);
-        labelClickOffsetY = std::clamp(labelClickOffsetY, kLabelClickOffsetMin, kLabelClickOffsetMax);
         if (!std::isfinite(valueThreshold) || valueThreshold < 0.0) valueThreshold = 0.0;
         if (valueThreshold > kValueThresholdMax) valueThreshold = kValueThresholdMax;
         valueTolerancePct = std::clamp(valueTolerancePct, 0, kValueTolerancePctMax);
@@ -174,7 +171,6 @@ struct Settings {
         }
         pickupRange = JsonGet(j, "pickup_range", pickupRange);
         enemyRange = JsonGet(j, "enemy_range", enemyRange);
-        labelClickOffsetY = JsonGet(j, "label_click_offset_y", labelClickOffsetY);
 
         const auto filter = j.find("filter");
         if (filter != j.end() && filter->is_object()) {
@@ -188,6 +184,7 @@ struct Settings {
                 }
             }
         }
+        pickRareItems = JsonGet(j, "pick_rare_items", pickRareItems);
 
         referenceCurrency = PickMyLoot::RefFromKey(JsonGet(j, "reference_currency", std::string("divine")));
         valueFilterEnabled = JsonGet(j, "value_filter_enabled", valueFilterEnabled);
@@ -225,10 +222,10 @@ struct Settings {
         j["speed_preset"] = static_cast<int>(speedPreset);
         j["pickup_range"] = pickupRange;
         j["enemy_range"] = enemyRange;
-        j["label_click_offset_y"] = labelClickOffsetY;
         std::vector<std::string> names(enabledNames.begin(), enabledNames.end());
         std::sort(names.begin(), names.end());
         j["filter"] = {{"enabled_names", names}};
+        j["pick_rare_items"] = pickRareItems;
         j["reference_currency"] = PickMyLoot::RefKey(referenceCurrency);
         j["value_filter_enabled"] = valueFilterEnabled;
         j["value_threshold"] = valueThreshold;

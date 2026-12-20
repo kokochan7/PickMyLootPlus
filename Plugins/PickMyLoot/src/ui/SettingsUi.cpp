@@ -235,6 +235,9 @@ void PickMyLootPlugin::DrawSectionWhatToPick() {
     PluginUi::BeginCard("##what");
     const std::string help = I18n::TrF("pick_heading_help", { { "section", I18n::Tr("value_heading") } });
     Heading(ICON_FA_LIST_CHECK, I18n::Tr("pick_heading"), help.c_str());
+    if (Check(I18n::Tr("pick_rare_items"), "pickRare", &m_settings.pickRareItems, I18n::Tr("pick_rare_items_tip")))
+        MarkDirty();
+    ImGui::Spacing();
     // Categories in two columns on a wide pane (filled top to bottom), so it is
     // not one long list; an opened category grows only its own column. Each
     // column keeps room for long item names next to their prices.
@@ -417,8 +420,7 @@ void PickMyLootPlugin::DrawSectionSpeed() {
     const char* pauseLabel = I18n::Tr("speed_pause");
     const char* hoverLabel = I18n::Tr("speed_hover");
     const char* rangeLabel = I18n::Tr("speed_range");
-    const char* heightLabel = I18n::Tr("speed_click_height");
-    const LabelColumn col({speedLabel, everyLabel, pauseLabel, hoverLabel, rangeLabel, heightLabel});
+    const LabelColumn col({speedLabel, everyLabel, pauseLabel, hoverLabel, rangeLabel});
     col.Row(speedLabel);
     int speed = static_cast<int>(s.speedPreset);
     if (PluginUi::Combo("##preset", speed,
@@ -448,11 +450,6 @@ void PickMyLootPlugin::DrawSectionSpeed() {
                                                                 { "section", I18n::Tr("display_heading") } });
     if (PluginUi::SliderIntRow(col, rangeLabel, "##range", &s.pickupRange, PickMyLootConfig::kPickupRangeMin,
                                PickMyLootConfig::kPickupRangeMax, cells.c_str(), rangeTip.c_str()))
-        MarkDirty();
-    const std::string px = SliderFormat(I18n::Tr("unit_px"));
-    if (PluginUi::SliderIntRow(col, heightLabel, "##labelY", &s.labelClickOffsetY,
-                               PickMyLootConfig::kLabelClickOffsetMin, PickMyLootConfig::kLabelClickOffsetMax, px.c_str(),
-                               I18n::Tr("speed_click_height_tip")))
         MarkDirty();
     PluginUi::EndCard();
 }
@@ -595,11 +592,15 @@ void PickMyLootPlugin::DrawSectionDiagnostics() {
                 ImGui::Text("%.0f", g.distance);
                 ImGui::TableNextColumn();
                 const bool skipped = m_skipped.count(g.id) != 0;
-                const bool wanted = m_settings.NameEnabled(identity);
-                ImGui::TextUnformatted(skipped  ? I18n::Tr("diag_status_skipped")
-                                       : wanted ? I18n::Tr("diag_status_ticked")
-                                       : g.onScreen ? "-"
-                                                    : I18n::Tr("diag_status_off_screen"));
+                const bool ticked = m_settings.NameEnabled(identity);
+                const bool rare = m_settings.pickRareItems && g.rarity == static_cast<int>(PickMyLoot::ItemRarity::Rare);
+                ImGui::TextUnformatted(skipped                   ? I18n::Tr("diag_status_skipped")
+                                       : g.wanted && !g.hasLabel ? I18n::Tr("diag_status_no_label")
+                                       : ticked                  ? I18n::Tr("diag_status_ticked")
+                                       : rare                    ? I18n::Tr("diag_status_rare")
+                                       : g.wanted                ? I18n::Tr("diag_status_value")
+                                       : g.onScreen              ? "-"
+                                                                 : I18n::Tr("diag_status_off_screen"));
             }
             ImGui::EndTable();
         }

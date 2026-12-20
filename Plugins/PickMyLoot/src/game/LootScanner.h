@@ -56,11 +56,13 @@ public:
             g.baseName = r->baseName;
             g.englishName = EnglishName(ctx, e.Address, *r, englishBudget, nowMs);
             g.path = r->path;
+            g.rarity = r->rarity;
             g.distance = std::sqrt(d2);
             float sx = 0.f, sy = 0.f;
             if (ctx->Render.WorldToScreen(e.WorldX, e.WorldY, e.WorldZ, sx, sy)) {
                 g.screenX = sx;
                 g.screenY = sy;
+                g.hasScreenPos = true;
                 g.onScreen = sx >= 0.f && sy >= 0.f && sx < dispW && sy < dispH;
             }
             out.push_back(std::move(g));
@@ -81,6 +83,7 @@ private:
         std::string englishName;
         unsigned long long englishRetryAt = 0;   // 0 = no lookup failed
         std::string path;
+        int         rarity = 0;
     };
 
     // The English identity name of an item for this pass: the host prices it by identity and
@@ -122,6 +125,7 @@ private:
         if (inner && inner->IsValid && inner->Address != 0) {
             c.path = ToNarrow(inner->Path);
             c.baseName = ctx->Inventory.ReadItemBaseTypeName(inner->Address);
+            c.rarity = ctx->Inventory.ReadItemRarity(inner->Address);
         }
         if (c.baseName.empty()) c.retryAt = nowMs + 1000;
         CacheEntry& slot = m_cache[e.Id];

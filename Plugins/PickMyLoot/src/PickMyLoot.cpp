@@ -308,29 +308,33 @@ void PickMyLootPlugin::FrameTick() {
 
     LearnFromFrame(*frame, now);
 
-    // The worker's screen positions are as old as its snapshot; the camera
-    // follows the player, so the chosen label is projected again now (one
-    // matrix multiply per candidate, no entity read).
+    // The worker matched each wanted item to its visible UI text label; re-read
+    // the chosen label's live screen rect here so camera movement or label stack
+    // shifts since the worker pass do not move the click off the item text.
     const PickMyLoot::GroundItem* target = nullptr;
     float targetX = 0.f, targetY = 0.f;
     m_wantedVisible = 0;
     for (const auto& g : frame->items) {
-        if (!g.onScreen || !g.wanted) continue;
+        if (!g.wanted || !g.hasLabel || g.labelUiAddr == 0) continue;
         if (m_skipped.count(g.id)) continue;
         ++m_wantedVisible;
         if (target) continue;
         if (g.id == m_lastClickedId && now - m_lastClickedAt < kSameItemRetryDelayMs) continue;
-        float sx = 0.f, sy = 0.f;
-        if (!ctx()->Render.WorldToScreen(g.worldX, g.worldY, g.worldZ, sx, sy)) continue;
-        if (sx < 0.f || sy < 0.f || sx >= disp.Width || sy >= disp.Height) continue;
+        if (!ctx()->Ui.IsVisible(g.labelUiAddr)) continue;
+        float lx = 0.f, ly = 0.f, lw = 0.f, lh = 0.f;
+        if (!ctx()->Ui.ComputeScreenRect(g.labelUiAddr, lx, ly, lw, lh)) continue;
+        if (lw < 4.f || lh < 4.f) continue;
+        const float cx = lx + lw * 0.5f;
+        const float cy = ly + lh * 0.5f;
+        if (cx < 0.f || cy < 0.f || cx >= disp.Width || cy >= disp.Height) continue;
         target = &g;
-        targetX = sx;
-        targetY = sy;
+        targetX = cx;
+        targetY = cy;
     }
     if (!target) { StopPicking(State::NoTarget, now); return; }
 
     const int clickX = static_cast<int>(std::lround(targetX));
-    const int clickY = std::max(0, static_cast<int>(std::lround(targetY)) - m_settings.labelClickOffsetY);
+    const int clickY = static_cast<int>(std::lround(targetY));
     const HWND wnd = ctx()->Game.GetGameWindow();
 
     if (m_phase == Phase::Idle || target->id != m_targetId) {
@@ -370,6 +374,6 @@ extern "C" PLUGIN_API void DestroyPlugin(PluginSDK::Plugin* p) { delete p; }
 POEFIXER_PLUGIN_INFO(
     "PickMyLoot",
     "Pick My Loot",
-    "1.2.8",
+    "1.2.9",
     "Omer Faruk ARPA, POEFixer",
-    "Picks up the ground items you tick, or anything above a price you set, nearest first, using POEFixer prices; pauses on panels, enemies, town or menu.")
+    "Picks up the ground items you tick, rare items, or anything above a price you set, by clicking their text labels; pauses on panels, enemies, town or menu.")

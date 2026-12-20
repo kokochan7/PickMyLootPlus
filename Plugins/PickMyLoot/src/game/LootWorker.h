@@ -15,6 +15,7 @@
 #include "../common/GameGates.h"
 #include "../common/PanelGate.h"
 #include "../config/Settings.h"
+#include "LabelResolver.h"
 #include "LootScanner.h"
 #include "LootTypes.h"
 #include "PriceBook.h"
@@ -31,15 +32,20 @@
 
 namespace PickMyLoot {
 
-// The pickup decision of a pass. Ticks and prices go by the English identity name (the lists'
-// names), so they work in every game language; an item not named yet waits for a later pass.
+// The pickup decision of a pass. Rare items match by rarity when enabled; ticks and prices go by
+// the English identity name (the lists' names), so they work in every game language; an item not
+// named yet waits for a later pass.
 inline void MarkWanted(const PickMyLootConfig::Settings& cfg, PriceBook& prices, const PluginSDK::Context* ctx,
                        std::vector<GroundItem>& items) {
     const double threshold = cfg.EffectiveThreshold();
     for (GroundItem& g : items) {
+        if (cfg.pickRareItems && g.rarity == static_cast<int>(ItemRarity::Rare)) {
+            g.wanted = true;
+        }
         if (g.englishName.empty()) continue;
         const PriceEntry* p = prices.Get(ctx, g.englishName);
         if (p && p->known) g.priceCategory = p->category;
+        if (g.wanted) continue;
         if (cfg.NameEnabled(g.englishName)) {
             g.wanted = true;
         } else if (cfg.valueFilterEnabled && p && p->known) {
@@ -129,6 +135,7 @@ private:
 
     void ResetState() {
         m_scanner.ClearCache();
+        m_labels.ClearCache();
         m_prices.Clear();
         m_gate.Reset();
         m_panelOpen.store(false, std::memory_order_relaxed);
@@ -155,6 +162,7 @@ private:
             if (TickSEH(this) == 0) {
                 m_faults.fetch_add(1, std::memory_order_relaxed);
                 m_scanner.ClearCache();
+                m_labels.ClearCache();
                 m_prices.Clear();
                 m_gate.Reset();
                 m_panelReadAt.store(0, std::memory_order_release);
@@ -261,6 +269,7 @@ private:
             if (snap.AreaChangeCounter != m_area) {
                 m_area = snap.AreaChangeCounter;
                 m_scanner.ClearCache();  // item entities are re-created in a new area
+                m_labels.ClearCache();
                 m_lastEnemyCheck = 0;
                 m_enemyNear = false;
             }
@@ -302,6 +311,7 @@ private:
         m_prices.BeginFrame(m_ctx, kPriceLookupsPerPass, now);
         m_scanner.Scan(m_ctx, snap, cfg.pickupRange, disp.Width, disp.Height, now, frame.items, kNameLookupsPerPass);
         MarkWanted(cfg, m_prices, m_ctx, frame.items);
+        m_labels.Resolve(m_ctx, frame.items, disp.Width, disp.Height);
         frame.itemsScanned = true;
         m_pricesKnown.store(static_cast<int>(m_prices.Size()), std::memory_order_relaxed);
     }
@@ -334,6 +344,7 @@ private:
 
     // Worker-thread state.
     LootScanner m_scanner;
+    LabelResolver m_labels;
     PriceBook m_prices;
     PfGates::PanelGate m_gate;
     uint64_t m_seq = 0;

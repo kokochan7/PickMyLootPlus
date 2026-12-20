@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.9
+
+- Added a **Pick up rare items** option under **What to pick** to automatically pick up visible rare (yellow) items on the ground.
+- Changed pickup targeting to locate and click the center of each item's visible UI text label instead of its 3D ground position with a fixed height offset.
+
 ## 1.2.8
 
 - Built with the current plugin SDK headers (desktop 398: Path of Exile 2 1.0). Nothing changes in what the plugin does.

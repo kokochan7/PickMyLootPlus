@@ -99,6 +99,7 @@
     <ClInclude Include="src\common\ImGuiText.h" />
     <ClInclude Include="src\common\TextUtil.h" />
     <ClInclude Include="src\config\Settings.h" />
+    <ClInclude Include="src\game\LabelResolver.h" />
     <ClInclude Include="src\game\LootCatalog.h" />
     <ClInclude Include="src\game\LootScanner.h" />
     <ClInclude Include="src\game\LootTypes.h" />

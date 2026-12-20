@@ -80,6 +80,9 @@
     <ClInclude Include="src\config\Settings.h">
       <Filter>src\config</Filter>
     </ClInclude>
+    <ClInclude Include="src\game\LabelResolver.h">
+      <Filter>src\game</Filter>
+    </ClInclude>
     <ClInclude Include="src\game\LootCatalog.h">
       <Filter>src\game</Filter>
     </ClInclude>

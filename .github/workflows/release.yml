@@ -1,0 +1,70 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.2.9)'
+        required: true
+        default: 'v1.2.9'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check i18n gate
+        run: python tools/plugin_i18n/gen.py Plugins/PickMyLoot --check --gate
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build PickMyLoot (Release | x64)
+        run: msbuild PickMyLoot.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal
+
+      - name: Package PickMyLoot.zip
+        shell: pwsh
+        run: |
+          $dll = "x64\Release\Plugins\PickMyLoot\PickMyLoot.dll"
+          if (-not (Test-Path $dll)) {
+            throw "Build output missing: $dll"
+          }
+          $stage = "dist\Plugins\PickMyLoot"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item $dll "$stage\PickMyLoot.dll"
+          Copy-Item -Recurse "Plugins\PickMyLoot\lang" "$stage\lang"
+          Copy-Item "Plugins\PickMyLoot\LICENSE" "$stage\LICENSE"
+          Copy-Item "Plugins\PickMyLoot\README.md" "$stage\README.md"
+          Compress-Archive -Path "dist\Plugins" -DestinationPath "PickMyLoot.zip" -Force
+          Copy-Item $dll "PickMyLoot.dll"
+
+      - name: Create or update GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $notes = @"
+          ## Pick My Loot $tag
+
+          ### Changes
+          - Added **Pick up rare items** option under **What to pick** to automatically pick up visible rare (yellow) ground items.
+          - Changed pickup targeting to locate and click the center of each item's visible UI text label instead of its 3D ground position.
+
+          ### Install
+          Download ``PickMyLoot.zip`` and extract it into your POE2Fixer folder (it creates ``Plugins\PickMyLoot\``), then enable **Pick My Loot** in the Plugins tab.
+          "@
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag PickMyLoot.zip PickMyLoot.dll --clobber
+          } else {
+            gh release create $tag PickMyLoot.zip PickMyLoot.dll --title "Pick My Loot $tag" --notes $notes
+          }

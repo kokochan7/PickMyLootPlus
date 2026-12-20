@@ -90,6 +90,14 @@ inline Category ClassifyFallback(const std::string& baseName, const std::string&
     return Category::Other;
 }
 
+// Item rarity as reported by InventoryService::ReadItemRarity / ModsAbi::rarity.
+enum class ItemRarity : int {
+    Normal = 0,
+    Magic  = 1,
+    Rare   = 2,
+    Unique = 3,
+};
+
 // One ground item in pickup range, as the scan worker publishes it. The
 // catalog category is looked up where it is shown (the catalog belongs to the
 // render thread); priceCategory is the price service's category for a name it
@@ -105,11 +113,18 @@ struct GroundItem {
     // could not name). Empty while not resolved yet: the item is not picked in that pass.
     std::string    englishName;
     std::string    path;
-    float          screenX = 0.f, screenY = 0.f;   // at scan time
+    int            rarity = 0;                     // ItemRarity (0=Normal, 1=Magic, 2=Rare, 3=Unique)
+    float          screenX = 0.f, screenY = 0.f;   // projected world pos at scan time
     float          distance = 0.f;
+    bool           hasScreenPos = false;           // WorldToScreen succeeded
     bool           onScreen = false;
-    bool           wanted = false;                 // ticked, or worth the value threshold
+    bool           wanted = false;                 // ticked, rare (if enabled), or worth the value threshold
     Category       priceCategory = Category::Count;
+    // Matched visible ground-item text label in the game's UI tree.
+    std::uintptr_t labelUiAddr = 0;
+    float          labelX = 0.f, labelY = 0.f;
+    float          labelW = 0.f, labelH = 0.f;
+    bool           hasLabel = false;
 };
 
 // English identity name -> the name the game showed for it on the ground this session, so the
