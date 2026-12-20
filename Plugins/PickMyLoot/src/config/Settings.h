@@ -64,6 +64,7 @@ struct Settings {
 
     std::unordered_set<std::string> enabledNames;
     bool pickRareItems = false;
+    bool pickUniqueItems = false;
 
     PickMyLoot::RefCurrency referenceCurrency = PickMyLoot::RefCurrency::Divine;
     bool   valueFilterEnabled = false;
@@ -185,6 +186,7 @@ struct Settings {
             }
         }
         pickRareItems = JsonGet(j, "pick_rare_items", pickRareItems);
+        pickUniqueItems = JsonGet(j, "pick_unique_items", pickUniqueItems);
 
         referenceCurrency = PickMyLoot::RefFromKey(JsonGet(j, "reference_currency", std::string("divine")));
         valueFilterEnabled = JsonGet(j, "value_filter_enabled", valueFilterEnabled);
@@ -226,6 +228,7 @@ struct Settings {
         std::sort(names.begin(), names.end());
         j["filter"] = {{"enabled_names", names}};
         j["pick_rare_items"] = pickRareItems;
+        j["pick_unique_items"] = pickUniqueItems;
         j["reference_currency"] = PickMyLoot::RefKey(referenceCurrency);
         j["value_filter_enabled"] = valueFilterEnabled;
         j["value_threshold"] = valueThreshold;

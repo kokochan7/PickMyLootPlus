@@ -32,14 +32,15 @@
 
 namespace PickMyLoot {
 
-// The pickup decision of a pass. Rare items match by rarity when enabled; ticks and prices go by
-// the English identity name (the lists' names), so they work in every game language; an item not
-// named yet waits for a later pass.
+// The pickup decision of a pass. Rare and Unique items match by rarity when enabled; ticks and
+// prices go by the English identity name (the lists' names), so they work in every game language;
+// an item not named yet waits for a later pass.
 inline void MarkWanted(const PickMyLootConfig::Settings& cfg, PriceBook& prices, const PluginSDK::Context* ctx,
                        std::vector<GroundItem>& items) {
     const double threshold = cfg.EffectiveThreshold();
     for (GroundItem& g : items) {
-        if (cfg.pickRareItems && g.rarity == static_cast<int>(ItemRarity::Rare)) {
+        if ((cfg.pickRareItems && g.rarity == static_cast<int>(ItemRarity::Rare)) ||
+            (cfg.pickUniqueItems && g.rarity == static_cast<int>(ItemRarity::Unique))) {
             g.wanted = true;
         }
         if (g.englishName.empty()) continue;

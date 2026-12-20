@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.3.0)'
+        description: 'Release tag (e.g. v1.3.1)'
         required: true
-        default: 'v1.3.0'
+        default: 'v1.3.1'
 
 permissions:
   contents: write
@@ -56,9 +56,8 @@ jobs:
           ## Pick My Loot Plus $tag
 
           ### Changes
-          - Added **Select all** and **Clear all** buttons under **What to pick** to toggle every item across all categories at once.
-          - Updated the built-in item catalog for Path of Exile 2 1.0 (**Conquerors of Wraeclast**): added **Conquerors (Forgemarks & Bloodmarks)** and all missing 1.0 Lineage Support Gems, Essences, Runes, Soul Cores, Idols, Omens, Reliquary Keys, Fragments, Abyss, Verisium, Expedition, and Tablet items.
-          - Includes **Pick up rare items** toggle and UI text label clicking from v1.2.9.
+          - Added **Pick up unique items** option under **What to pick** to automatically pick up visible unique (orange) ground items.
+          - Removed legacy/deprecated items no longer obtainable in Path of Exile 2 1.0 (**Conquerors of Wraeclast**): ``Rune of Acrobatics``, the 4 Chaotic Waystone Omens, Standard-only Omens (``Omen of Corruption``, ``Omen of Homogenising Coronation``, ``Omen of Homogenising Exaltation``), ``Aldur's Saga``, and legacy ``Precursor Tablet`` names.
 
           ### Install
           Add ``https://github.com/kokochan7/PickMyLootPlus`` in POE2Fixer → Plugins → Add from GitHub, or download ``PickMyLootPlus.zip`` and extract it into your POE2Fixer folder (it creates ``Plugins\PickMyLootPlus\``).

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Added a **Pick up unique items** option under **What to pick** to automatically pick up visible unique (orange) items on the ground.
+- Removed 16 legacy/deprecated items no longer obtainable in Path of Exile 2 1.0 (**Conquerors of Wraeclast**): `Rune of Acrobatics`, the four Chaotic Waystone Omens, Standard-only Omens (`Omen of Corruption`, `Omen of Homogenising Coronation`, `Omen of Homogenising Exaltation`), `Aldur's Saga`, and the 7 legacy `* Precursor Tablet` names.
+
 ## 1.3.0
 
 - Added **Select all** and **Clear all** buttons under **What to pick** to toggle every item across all categories in one click.

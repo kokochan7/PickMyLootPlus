@@ -374,6 +374,6 @@ extern "C" PLUGIN_API void DestroyPlugin(PluginSDK::Plugin* p) { delete p; }
 POEFIXER_PLUGIN_INFO(
     "PickMyLootPlus",
     "Pick My Loot Plus",
-    "1.3.0",
+    "1.3.1",
     "Omer Faruk ARPA, POEFixer",
-    "Picks up the ground items you tick, rare items, or anything above a price you set, by clicking their text labels; pauses on panels, enemies, town or menu.")
+    "Picks up ticked items, rare/unique items, or anything above a price you set, by clicking their text labels; pauses on panels, enemies, town or menu.")

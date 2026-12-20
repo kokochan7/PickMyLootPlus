@@ -238,6 +238,8 @@ void PickMyLootPlugin::DrawSectionWhatToPick() {
     Heading(ICON_FA_LIST_CHECK, I18n::Tr("pick_heading"), help.c_str());
     if (Check(I18n::Tr("pick_rare_items"), "pickRare", &m_settings.pickRareItems, I18n::Tr("pick_rare_items_tip")))
         MarkDirty();
+    if (Check(I18n::Tr("pick_unique_items"), "pickUnique", &m_settings.pickUniqueItems, I18n::Tr("pick_unique_items_tip")))
+        MarkDirty();
     if (PluginUi::SubtleButton(I18n::TrId("pick_select_all"))) {
         for (int i = 0; i < PickMyLoot::kCategoryCount; ++i) {
             for (const auto& name : m_catalog.Names(static_cast<Category>(i))) m_settings.SetNameEnabled(name, true);
@@ -612,10 +614,12 @@ void PickMyLootPlugin::DrawSectionDiagnostics() {
                 const bool skipped = m_skipped.count(g.id) != 0;
                 const bool ticked = m_settings.NameEnabled(identity);
                 const bool rare = m_settings.pickRareItems && g.rarity == static_cast<int>(PickMyLoot::ItemRarity::Rare);
+                const bool unique = m_settings.pickUniqueItems && g.rarity == static_cast<int>(PickMyLoot::ItemRarity::Unique);
                 ImGui::TextUnformatted(skipped                   ? I18n::Tr("diag_status_skipped")
                                        : g.wanted && !g.hasLabel ? I18n::Tr("diag_status_no_label")
                                        : ticked                  ? I18n::Tr("diag_status_ticked")
                                        : rare                    ? I18n::Tr("diag_status_rare")
+                                       : unique                  ? I18n::Tr("diag_status_unique")
                                        : g.wanted                ? I18n::Tr("diag_status_value")
                                        : g.onScreen              ? "-"
                                                                  : I18n::Tr("diag_status_off_screen"));

@@ -168,7 +168,7 @@ private:
             "Ancient Rune of Discovery", "Farrul's Rune of the Chase", "Greater Charging Rune",
             "Lesser Body Rune", "Rune of Reach", "Warding Rune of Protection", "Saqawal's Rune of the Sky",
             "Mind Rune", "Fenumus' Rune of Agony", "Robust Rune", "Fenumus' Rune of Draining",
-            "Resolve Rune", "The Greatwolf's Rune of Willpower", "Rune of Acrobatics",
+            "Resolve Rune", "The Greatwolf's Rune of Willpower",
             "Saqawal's Rune of Memory", "Thane Grannell's Rune of Mastery", "Rune of the Prism",
             "Craiceann's Rune of Recovery", "Desert Rune", "Warding Rune of Annihilation",
             "Rune of Culmination", "Fenumus' Rune of Spinning", "Vorana's Carnage",
@@ -255,11 +255,11 @@ private:
             "Raven-Touched Shard", "Omen of Chance", "Omen of Sinistral Annulment",
             "Omen of Sinistral Erasure", "Omen of Dextral Erasure", "Omen of Whittling",
             "Omen of Dextral Annulment", "Omen of Light", "Head of the King", "Omen of Secret Compartments",
-            "Omen of the Hunt", "Omen of the Blessed", "Omen of Chaotic Quantity", "Omen of Sanctification",
-            "Omen of Chaotic Rarity", "Omen of the Blackblooded", "Omen of Dextral Crystallisation",
-            "Omen of Reinforcements", "Omen of Chaotic Monsters", "Omen of Abyssal Echoes",
+            "Omen of the Hunt", "Omen of the Blessed", "Omen of Sanctification",
+            "Omen of the Blackblooded", "Omen of Dextral Crystallisation",
+            "Omen of Reinforcements", "Omen of Abyssal Echoes",
             "Idol of Yeena", "Omen of Sinistral Crystallisation", "Omen of Answered Prayers",
-            "Idol of Eramir", "Idol of the Martyr", "Idol of the Pharisee", "Omen of Chaotic Effectiveness",
+            "Idol of Eramir", "Idol of the Martyr", "Idol of the Pharisee",
             "Idol of Alira", "Omen of Bartering", "Omen of Sinistral Exaltation", "Omen of Resurgence",
             "Idol of the Sycophant", "Omen of Catalysing Exaltation", "Call of the Shadows",
             "Omen of Amelioration", "Idol of Greust", "Omen of Dextral Exaltation", "Omen of the Ancients",
@@ -268,8 +268,7 @@ private:
             "Omen of Sinistral Necromancy", "Omen of Putrefaction", "Idol of Silk", "Omen of Gambling",
             "Omen of the Liege",
             "Omen of Sinistral Alchemy", "Omen of Dextral Alchemy", "Omen of Sinistral Coronation",
-            "Omen of Dextral Coronation", "Omen of Homogenising Coronation", "Omen of Corruption",
-            "Omen of Homogenising Exaltation", "Omen of Greater Annulment", "Sacred Bloom",
+            "Omen of Dextral Coronation", "Omen of Greater Annulment", "Sacred Bloom",
         });
         Set(Category::VaultKey, {
             "The Trialmaster's Reliquary Key", "Zarokh's Reliquary Key: Against the Darkness",
@@ -346,7 +345,7 @@ private:
             "Yugul's Orb of Sacrifice", "Vaal Arcanist's Infuser",
         });
         Set(Category::Expedition, {
-            "Carved Majesty", "Perfect Flux", "Aldur's Saga", "Emergent Possibility", "Emergent Vigour",
+            "Carved Majesty", "Perfect Flux", "Emergent Possibility", "Emergent Vigour",
             "Carved Cunning", "Uhtred's Saga", "Expedition Logbook", "Carved Tenacity",
             "Emergent Protection", "Thaumaturgic Flux (Level 20)", "Emergent Instinct", "Carved Mischief",
             "Olroth's Saga", "Thaumaturgic Flux (Level 13)", "Thaumaturgic Flux (Level 11)",
@@ -365,9 +364,6 @@ private:
             "Waystone (Tier 13)", "Waystone (Tier 14)", "Waystone (Tier 15)", "Waystone (Tier 16)",
         });
         Set(Category::Tablet, {
-            "Precursor Tablet", "Breach Precursor Tablet", "Ritual Precursor Tablet",
-            "Abyss Precursor Tablet", "Delirium Precursor Tablet", "Expedition Precursor Tablet",
-            "Overseer Precursor Tablet",
             "Irradiated Tablet", "Breach Tablet", "Ritual Tablet", "Abyss Tablet",
             "Delirium Tablet", "Expedition Tablet", "Overseer Tablet", "Temple Tablet",
         });
