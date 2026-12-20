@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Added **Select all** and **Clear all** buttons under **What to pick** to toggle every item across all categories in one click.
+- Updated the built-in item catalog for Path of Exile 2 1.0 (**Conquerors of Wraeclast**): added the new **Conquerors (Forgemarks & Bloodmarks)** category and all missing 1.0 Lineage Support Gems, Essences, Runes, Soul Cores, Idols, Omens, Reliquary Keys, Fragments, Abyss, Verisium, Expedition, and Tablet items.
+
 ## 1.2.9
 
 - Added a **Pick up rare items** option under **What to pick** to automatically pick up visible rare (yellow) items on the ground.

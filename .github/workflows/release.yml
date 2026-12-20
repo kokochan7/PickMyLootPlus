@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.2.9)'
+        description: 'Release tag (e.g. v1.3.0)'
         required: true
-        default: 'v1.2.9'
+        default: 'v1.3.0'
 
 permissions:
   contents: write
@@ -56,8 +56,9 @@ jobs:
           ## Pick My Loot Plus $tag
 
           ### Changes
-          - Added **Pick up rare items** option under **What to pick** to automatically pick up visible rare (yellow) ground items.
-          - Changed pickup targeting to locate and click the center of each item's visible UI text label instead of its 3D ground position.
+          - Added **Select all** and **Clear all** buttons under **What to pick** to toggle every item across all categories at once.
+          - Updated the built-in item catalog for Path of Exile 2 1.0 (**Conquerors of Wraeclast**): added **Conquerors (Forgemarks & Bloodmarks)** and all missing 1.0 Lineage Support Gems, Essences, Runes, Soul Cores, Idols, Omens, Reliquary Keys, Fragments, Abyss, Verisium, Expedition, and Tablet items.
+          - Includes **Pick up rare items** toggle and UI text label clicking from v1.2.9.
 
           ### Install
           Add ``https://github.com/kokochan7/PickMyLootPlus`` in POE2Fixer → Plugins → Add from GitHub, or download ``PickMyLootPlus.zip`` and extract it into your POE2Fixer folder (it creates ``Plugins\PickMyLootPlus\``).

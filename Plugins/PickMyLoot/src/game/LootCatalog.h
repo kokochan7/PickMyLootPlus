@@ -145,6 +145,12 @@ private:
             "Perfect Essence of Sorcery", "Greater Essence of Sorcery", "Greater Essence of Grounding",
             "Lesser Essence of the Mind", "Essence of Flames", "Essence of Ruin", "Essence of the Mind",
             "Essence of Electricity",
+            "Lesser Essence of the Body", "Lesser Essence of Enhancement",
+            "Essence of Grounding", "Essence of Battle",
+            "Greater Essence of the Body", "Greater Essence of the Mind", "Greater Essence of Flames",
+            "Greater Essence of Insulation", "Greater Essence of Thawing", "Greater Essence of Electricity",
+            "Greater Essence of Battle", "Greater Essence of Alacrity",
+            "Perfect Essence of the Body", "Perfect Essence of Insulation", "Perfect Essence of Ruin",
         });
         Set(Category::Rune, {
             "Aldur's Legacy", "Serle's Triumph", "Perfect Body Rune", "Astrid's Creativity",
@@ -166,6 +172,30 @@ private:
             "Saqawal's Rune of Memory", "Thane Grannell's Rune of Mastery", "Rune of the Prism",
             "Craiceann's Rune of Recovery", "Desert Rune", "Warding Rune of Annihilation",
             "Rune of Culmination", "Fenumus' Rune of Spinning", "Vorana's Carnage",
+            "Lesser Desert Rune", "Greater Desert Rune", "Lesser Glacial Rune", "Glacial Rune",
+            "Greater Glacial Rune", "Lesser Storm Rune", "Greater Storm Rune", "Lesser Iron Rune",
+            "Greater Iron Rune", "Body Rune", "Greater Body Rune", "Lesser Mind Rune", "Greater Mind Rune",
+            "Lesser Vision Rune", "Greater Vision Rune", "Lesser Rebirth Rune", "Rebirth Rune",
+            "Greater Rebirth Rune", "Lesser Inspiration Rune", "Inspiration Rune", "Greater Inspiration Rune",
+            "Lesser Stone Rune", "Stone Rune", "Greater Stone Rune", "Greater Robust Rune",
+            "Lesser Adept Rune", "Adept Rune", "Greater Adept Rune", "Greater Resolve Rune",
+            "Lesser Ward Rune", "Lesser Charging Rune", "Charging Rune",
+            "Greater Rune of Nobility", "Farrul's Rune of the Hunt", "Thane Myrk's Rune of Summer",
+            "Lady Hestra's Rune of Winter", "Thane Leld's Rune of Spring", "Thane Girt's Rune of Wildness",
+            "Craiceann's Rune of Warding", "Countess Seske's Rune of Archery",
+            "The Greatwolf's Rune of Claws", "Courtesan Mannan's Rune of Cruelty", "Farrul's Rune of Grace",
+            "Ancient Rune of Splinters", "Ancient Rune of Dueling", "Ancient Rune of the Titan",
+            "Ancient Rune of Shattering", "Ancient Rune of Prowess", "Ancient Rune of Control",
+            "Ancient Rune of Decay", "Ancient Rune of Witchcraft", "Ancient Rune of the Horde",
+            "Ancient Rune of Animosity", "Ancient Rune of Detonation", "Ancient Rune of Retaliation",
+            "Ancient Rune of Extraction", "Ancient Rune of Blades", "Ancient Rune of Mechanism",
+            "Rune of Vitality", "Rune of the Hunt", "Rune of Liberation", "Rune of Accumulation",
+            "Rune of Consistency", "Rune of Vital Flame", "Rune of Confrontation",
+            "Warding Rune of Disintegration", "Warding Rune of Desperation", "Warding Rune of Symbiosis",
+            "Warding Rune of Courage", "Warding Rune of Glancing", "Warding Rune of Nourishment",
+            "Warding Rune of Obsession", "Warding Rune of Equinox", "Warding Rune of Salvaging",
+            "Warding Rune of Bodyguards", "Warding Rune of Hollowing",
+            "Passion of Aldur", "Breath of Aldur", "Ire of Aldur", "Betrayal of Aldur",
         });
         Set(Category::SoulCore, {
             "Xopec's Soul Core of Power", "Soul Core of Quipolatl", "Soul Core of Azcapa",
@@ -179,6 +209,15 @@ private:
             "Soul Core of Topotante", "Xipocado's Soul Core of Dominion", "Atmohua's Soul Core of Retreat",
             "Tacati's Soul Core of Affliction", "Topotante's Soul Core of Dampening",
             "Cholotl's Soul Core of War", "Uromoti's Soul Core of Attenuation",
+            "Jiquani's Soul Core of Automation", "Jiquani's Soul Core of Malediction",
+            "Jiquani's Soul Core of Targeting", "Jiquani's Soul Core of Rallying",
+            "Jiquani's Soul Core of Radiance", "Jiquani's Soul Core of Severing",
+            "Jiquani's Soul Core of Rippling", "Jiquani's Soul Core of Quaking",
+            "Jiquani's Soul Core of Munitions", "Jiquani's Soul Core of Snares",
+            "Jiquani's Soul Core of Abundance", "Jiquani's Soul Core of Squalls",
+            "Jiquani's Soul Core of Thundering",
+            "Atziri's Soul Core of Devotion", "Atziri's Soul Core of Vitality",
+            "Atziri's Soul Core of Alacrity", "Atziri's Soul Core of Inoculation",
         });
         Set(Category::Catalyst, {
             "Refined Sibilant Catalyst", "Refined Reaver Catalyst", "Refined Necrotic Catalyst",
@@ -210,6 +249,7 @@ private:
             "Fox Idol", "Idol of Maxarius", "Rabbit Idol", "Idol of Eeshta", "Owl Idol", "Idol of Egrin",
             "Idol of Sirrius", "Primate Idol", "Idol of Ralakesh", "Idol of Grold", "Cat Idol",
             "Idol of Thruldana", "Ox Idol", "Bear Idol", "Boar Idol", "Wolf Idol", "Stag Idol",
+            "Panther Idol", "Hawk Idol", "Stoat Idol",
         });
         Set(Category::Ritual, {
             "Raven-Touched Shard", "Omen of Chance", "Omen of Sinistral Annulment",
@@ -227,23 +267,29 @@ private:
             "Omen of Dextral Necromancy", "Omen of Refreshment", "Idol of Oak",
             "Omen of Sinistral Necromancy", "Omen of Putrefaction", "Idol of Silk", "Omen of Gambling",
             "Omen of the Liege",
+            "Omen of Sinistral Alchemy", "Omen of Dextral Alchemy", "Omen of Sinistral Coronation",
+            "Omen of Dextral Coronation", "Omen of Homogenising Coronation", "Omen of Corruption",
+            "Omen of Homogenising Exaltation", "Omen of Greater Annulment", "Sacred Bloom",
         });
         Set(Category::VaultKey, {
             "The Trialmaster's Reliquary Key", "Zarokh's Reliquary Key: Against the Darkness",
             "Xesht's Reliquary Key", "Tangmazu's Reliquary Key", "The Arbiter's Reliquary Key",
             "Olroth's Reliquary Key", "Ritualistic Reliquary Key", "Twilight Reliquary Key",
+            "Zarokh's Reliquary Key: Sandstorm Visage", "Zarokh's Reliquary Key: Blessed Bonds",
+            "Zarokh's Reliquary Key: Sekhema's Resolve", "Zarokh's Reliquary Key: Temporalis",
         });
         Set(Category::Fragment, {
             "Azmeri Reliquary Key", "Faded Crisis Fragment", "Breachlord Sac", "Cowardly Fate",
             "Origin Core", "Deadly Fate", "Victorious Fate", "Origin Cradle", "Origin Spark",
             "Simulacrum", "Ancient Crisis Fragment", "Kulemak's Invitation", "Weathered Crisis Fragment",
             "Breachstone", "An Audience with the King", "Simulacrum Splinter", "Breach Splinter",
+            "Raven's Reflection",
         });
         Set(Category::Abyss, {
             "Kurgal's Gaze", "Preserved Cranium", "Altered Collarbone", "Ancient Collarbone",
             "Ancient Jawbone", "Ancient Rib", "Tecrod's Gaze", "Ulaman's Gaze", "Amanamu's Gaze",
             "Gnawed Rib", "Preserved Collarbone", "Gnawed Collarbone", "Gnawed Jawbone",
-            "Preserved Jawbone", "Preserved Rib",
+            "Preserved Jawbone", "Preserved Rib", "Preserved Vertebrae",
         });
         Set(Category::UncutGem, {
             "Uncut Skill Gem (Level 1)", "Uncut Skill Gem (Level 2)", "Uncut Skill Gem (Level 3)",
@@ -277,6 +323,13 @@ private:
             "Trickster's Shard", "Vruun's Aftermath", "Tecrod's Revenge", "Tul's Avalanche", "Oisin's Oath",
             "Prototype Seventeen", "Morgana's Tempest", "Tangmazu's Thurible", "Einhar's Beastrite",
             "Kalisa's Crescendo",
+            "Uruk's Smelting", "Ratha's Assault", "Arjun's Medal", "Romira's Requital",
+            "Tawhoa's Tending", "Tasalio's Rhythm", "Tacati's Ire", "Bhatair's Vengeance",
+            "Daresso's Passion", "Varashta's Blessing", "Guatelitzi's Ablation", "Cirel's Cultivation",
+            "Eonyr's Thunder", "Helbrym's Hide", "Vruun's Inevitability",
+            "Darktongue's Reproach", "Greatwolf's Bane", "Hyrri's Draw", "Innocence's Ambition",
+            "Lundara's Gale", "Meginord's Pride", "Ngamahu's Fire", "Sevira's Devotion",
+            "Sevira's Malice", "Silas' Hunger", "Sin's Lament", "Solerai's Spite", "Viridi's Lead",
         });
         Set(Category::Verisium, {
             "Celestial Alloy", "Sovereign Alloy", "Veridical Starlit Ore", "Warding Starlit Ore",
@@ -285,7 +338,7 @@ private:
             "Protective Alloy", "Mystic Alloy", "Prismatic Alloy", "Cyclonic Alloy", "Runic Alloy",
             "Expansive Alloy", "Swift Alloy", "Uhtred's Crest of the Chalice", "The Runefather's Alloy",
             "Exceptional Verisium", "Medved's Crest of the Circle", "Vorana's Crest of the Scythe",
-            "Verisium",
+            "Verisium", "Starlit Ore",
         });
         Set(Category::Vaal, {
             "Vaal Catalysing Infuser", "Vaal Armourer's Infuser", "Kopec's Orb of Sacrifice",
@@ -302,6 +355,8 @@ private:
             "Thaumaturgic Flux (Level 18)", "Thaumaturgic Flux (Level 8)", "Vorana's Saga",
             "Thaumaturgic Flux (Level 16)", "Thaumaturgic Flux (Level 10)", "Thaumaturgic Flux (Level 17)",
             "Thaumaturgic Flux (Level 19)", "Thaumaturgic Flux (Level 15)",
+            "Thaumaturgic Flux (Level 5)", "Thaumaturgic Flux (Level 6)", "Thaumaturgic Flux (Level 7)",
+            "Shattered Triskelion", "The Triskelion Reforged",
         });
         Set(Category::Waystone, {
             "Waystone (Tier 1)", "Waystone (Tier 2)", "Waystone (Tier 3)", "Waystone (Tier 4)",
@@ -313,6 +368,18 @@ private:
             "Precursor Tablet", "Breach Precursor Tablet", "Ritual Precursor Tablet",
             "Abyss Precursor Tablet", "Delirium Precursor Tablet", "Expedition Precursor Tablet",
             "Overseer Precursor Tablet",
+            "Irradiated Tablet", "Breach Tablet", "Ritual Tablet", "Abyss Tablet",
+            "Delirium Tablet", "Expedition Tablet", "Overseer Tablet", "Temple Tablet",
+        });
+        Set(Category::Conquerors, {
+            "Sanguar Resin", "Sanguar Thread", "Sanguar Oil",
+            "Crimson Iron", "Sanguine Iron", "Sovereign Iron",
+            "Scarlet Hide", "Incurable Hide", "Undying Hide",
+            "Vermilion Gold", "Auric Gold", "Eternal Gold",
+            "Raw Bloodstone",
+            "Bloodvial of Komaki", "Bloodvial of Eldra", "Bloodvial of Rithva", "Bloodvial of Sevira",
+            "Sevira's First Signet", "Sevira's Second Signet", "Sevira's Third Signet",
+            "Mark of Silas",
         });
     }
 };

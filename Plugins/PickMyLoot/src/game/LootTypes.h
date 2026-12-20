@@ -30,6 +30,7 @@ enum class Category : int {
     Waystone,
     Tablet,
     Other,
+    Conquerors,
     Count
 };
 
@@ -57,6 +58,8 @@ inline Category CategoryFromPriceCategory(const std::string& a) {
     if (a == "verisium")           return Category::Verisium;
     if (a == "vaal")               return Category::Vaal;
     if (a == "fragments")          return Category::Fragment;
+    if (a == "conquerors" || a == "forgemarks" || a == "forgemarks-and-bloodmarks")
+                                   return Category::Conquerors;
     if (a == "custom")             return Category::Other;
     return Category::Count;
 }
@@ -86,6 +89,7 @@ inline Category ClassifyFallback(const std::string& baseName, const std::string&
     if (p.find("toweraugment") != std::string::npos)     return Category::Tablet;
     if (b.rfind("waystone", 0) == 0)                     return Category::Waystone;
     if (b.find("precursor tablet") != std::string::npos) return Category::Tablet;
+    if (b.size() >= 7 && b.compare(b.size() - 7, 7, " tablet") == 0) return Category::Tablet;
     if (p.find("/currency/") != std::string::npos)       return Category::Currency;
     return Category::Other;
 }

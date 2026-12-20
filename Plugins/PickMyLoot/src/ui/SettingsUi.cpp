@@ -101,6 +101,7 @@ const char* CategoryText(Category c) {
         case Category::Waystone:   return I18n::Tr("category_waystones");
         case Category::Tablet:     return I18n::Tr("category_tablets");
         case Category::Other:      return I18n::Tr("category_other");
+        case Category::Conquerors: return I18n::Tr("category_conquerors");
         default:                   return "?";
     }
 }
@@ -237,6 +238,23 @@ void PickMyLootPlugin::DrawSectionWhatToPick() {
     Heading(ICON_FA_LIST_CHECK, I18n::Tr("pick_heading"), help.c_str());
     if (Check(I18n::Tr("pick_rare_items"), "pickRare", &m_settings.pickRareItems, I18n::Tr("pick_rare_items_tip")))
         MarkDirty();
+    if (PluginUi::SubtleButton(I18n::TrId("pick_select_all"))) {
+        for (int i = 0; i < PickMyLoot::kCategoryCount; ++i) {
+            for (const auto& name : m_catalog.Names(static_cast<Category>(i))) m_settings.SetNameEnabled(name, true);
+        }
+        m_tickedCountAt = 0;
+        MarkDirty();
+    }
+    Tip(I18n::Tr("pick_select_all_tip"));
+    ImGui::SameLine();
+    if (PluginUi::SubtleButton(I18n::TrId("pick_clear_all"))) {
+        for (int i = 0; i < PickMyLoot::kCategoryCount; ++i) {
+            for (const auto& name : m_catalog.Names(static_cast<Category>(i))) m_settings.SetNameEnabled(name, false);
+        }
+        m_tickedCountAt = 0;
+        MarkDirty();
+    }
+    Tip(I18n::Tr("pick_clear_all_tip"));
     ImGui::Spacing();
     // Categories in two columns on a wide pane (filled top to bottom), so it is
     // not one long list; an opened category grows only its own column. Each
