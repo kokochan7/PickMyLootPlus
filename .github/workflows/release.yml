@@ -30,21 +30,21 @@ jobs:
       - name: Build PickMyLoot (Release | x64)
         run: msbuild PickMyLoot.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal
 
-      - name: Package PickMyLoot.zip
+      - name: Package PickMyLootPlus.zip
         shell: pwsh
         run: |
-          $dll = "x64\Release\Plugins\PickMyLoot\PickMyLoot.dll"
+          $dll = "x64\Release\Plugins\PickMyLootPlus\PickMyLootPlus.dll"
           if (-not (Test-Path $dll)) {
             throw "Build output missing: $dll"
           }
-          $stage = "dist\Plugins\PickMyLoot"
+          $stage = "dist\Plugins\PickMyLootPlus"
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          Copy-Item $dll "$stage\PickMyLoot.dll"
+          Copy-Item $dll "$stage\PickMyLootPlus.dll"
           Copy-Item -Recurse "Plugins\PickMyLoot\lang" "$stage\lang"
           Copy-Item "Plugins\PickMyLoot\LICENSE" "$stage\LICENSE"
           Copy-Item "Plugins\PickMyLoot\README.md" "$stage\README.md"
-          Compress-Archive -Path "dist\Plugins" -DestinationPath "PickMyLoot.zip" -Force
-          Copy-Item $dll "PickMyLoot.dll"
+          Compress-Archive -Path "dist\Plugins" -DestinationPath "PickMyLootPlus.zip" -Force
+          Copy-Item $dll "PickMyLootPlus.dll"
 
       - name: Create or update GitHub Release
         shell: pwsh
@@ -53,18 +53,18 @@ jobs:
         run: |
           $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
           $notes = @"
-          ## Pick My Loot $tag
+          ## Pick My Loot Plus $tag
 
           ### Changes
           - Added **Pick up rare items** option under **What to pick** to automatically pick up visible rare (yellow) ground items.
           - Changed pickup targeting to locate and click the center of each item's visible UI text label instead of its 3D ground position.
 
           ### Install
-          Download ``PickMyLoot.zip`` and extract it into your POE2Fixer folder (it creates ``Plugins\PickMyLoot\``), then enable **Pick My Loot** in the Plugins tab.
+          Add ``https://github.com/kokochan7/PickMyLootPlus`` in POE2Fixer → Plugins → Add from GitHub, or download ``PickMyLootPlus.zip`` and extract it into your POE2Fixer folder (it creates ``Plugins\PickMyLootPlus\``).
           "@
           gh release view $tag 2>$null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag PickMyLoot.zip PickMyLoot.dll --clobber
+            gh release upload $tag PickMyLootPlus.zip PickMyLootPlus.dll --clobber
           } else {
-            gh release create $tag PickMyLoot.zip PickMyLoot.dll --title "Pick My Loot $tag" --notes $notes
+            gh release create $tag PickMyLootPlus.zip PickMyLootPlus.dll --title "Pick My Loot Plus $tag" --notes $notes
           }

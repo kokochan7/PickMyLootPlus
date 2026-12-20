@@ -34,14 +34,14 @@
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)x64\Release\Plugins\PickMyLoot\</OutDir>
+    <OutDir>$(SolutionDir)x64\Release\Plugins\PickMyLootPlus\</OutDir>
     <IntDir>$(Configuration)\</IntDir>
-    <TargetName>PickMyLoot</TargetName>
+    <TargetName>PickMyLootPlus</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)x64\Debug\Plugins\PickMyLoot\</OutDir>
+    <OutDir>$(SolutionDir)x64\Debug\Plugins\PickMyLootPlus\</OutDir>
     <IntDir>$(Configuration)\</IntDir>
-    <TargetName>PickMyLoot</TargetName>
+    <TargetName>PickMyLootPlus</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
